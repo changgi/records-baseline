@@ -101,6 +101,26 @@ const CLEAN_EN_ROWS = [
   ["Audit", "KB-01-013", "Parliamentary audit", "own", "Prepares documents and replies for the parliamentary audit", "30", "Audit replies are kept for 30 years", "No", "", "", "Permanent archives", "Keep the original", "Open", "", "Full"],
 ];
 
+const PREV_EN = [
+  ["KA-01-001", "Records policy planning", "Permanent"],
+  ["KA-01-002", "Records training", "5"],
+  ["KA-01-003", "Appraisal and disposal review", "30"],
+  ["KA-01-004", "Stack environment check", "10"],
+  ["KA-01-005", "Civil complaints", "5"],
+  ["KA-01-006", "Contracts and tenders", "5"],
+  ["KA-01-007", "Personnel records", "30"],
+  ["KA-01-008", "Minutes", "Semi-permanent"],
+  ["KA-01-009", "Safety inspections", "3"],
+  ["KA-01-011", "Budget", "10"],
+  ["KA-01-012", "Promotional content", "5"],
+  ["KA-01-013", "Parliamentary audit", "10"],
+  ["KA-01-014", "Advisory council", "30"],
+  ["KA-01-015", "Vehicle logbook", "3"],
+  ["KA-01-016", "Electronic transfer", "30"],
+  ["KA-01-017", "Web archiving", "5"],
+  ["KA-01-019", "Building relocation project", "30"],
+];
+
 export function sample(kind, lang = "ko") {
   const en = lang === "en";
   if (kind === "clean") {
@@ -112,7 +132,7 @@ export function sample(kind, lang = "ko") {
   }
   return {
     current: en ? lines(EN_HEAD, EN_DEFECT_ROWS) : lines(HEAD, DEFECT_ROWS),
-    previous: en ? lines("Code\tUnit task\tRetention", PREV_ROWS.map((r) => [r[1], r[2], r[3]])) : lines("단위과제코드\t단위과제명\t보존기간", PREV_ROWS.map((r) => [r[1], r[2], r[3]])),
+    previous: en ? lines("Code\tUnit task\tRetention", PREV_EN) : lines("단위과제코드\t단위과제명\t보존기간", PREV_ROWS.map((r) => [r[1], r[2], r[3]])),
     name: en ? "2026 table · needs work" : "2026년 기록관리표 · 손볼 곳이 많은 표본",
   };
 }
