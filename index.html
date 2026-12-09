@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baseline — 기록관리표, 빠진 칸과 바뀐 칸</title>
+<meta name="description" content="올해 기록관리표와 작년 표를 붙여넣으면 NAK 4:2025의 관리항목 8종을 항목별로 채점하고, 보존기간 30년 기준 보존장소 정합·비치 사유·공개 사유·보존기간 단축을 잡아 고시 대상 초안을 만듭니다. 표는 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/records-baseline/">
+<meta name="theme-color" content="#f5f2e9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Baseline">
+<meta property="og:title" content="기록관리표, 빠진 칸과 바뀐 칸">
+<meta property="og:description" content="관리항목 8종을 채점하고, 보존기간과 보존장소의 어긋남·비치 사유·공개 사유·보존기간 단축을 잡아 고시 대상 초안을 만듭니다.">
+<meta property="og:url" content="https://changgi.github.io/records-baseline/">
+<meta property="og:image" content="https://changgi.github.io/records-baseline/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Baseline 화면 — 관리항목 채움률과 단위과제별 판정, 고시 대상 목록">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Baseline — 기록관리표, 빠진 칸과 바뀐 칸">
+<meta name="twitter:description" content="관리항목 8종과 전년 대비 변경을 한 번에. 고시 대상 초안까지. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/records-baseline/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #a13f26; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+  .vs-fill { fill: #22304d; }
+  .vs-gap  { fill: #d8cdb4; }
+  .finding__text { white-space: pre-line; }
+  .change { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--mono); }
+  .change[data-k="new"] { color: #1d5c46; }
+  .change[data-k="changed"] { color: #a13f26; }
+  .change[data-k="removed"] { color: #7d6208; }
+  .note-line { font-size: 13.5px; color: var(--muted); margin-top: 12px; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">기록관리표 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Baseline 홈">
+      <span class="brand__mark" aria-hidden="true">BL</span>
+      <span class="brand__name"><b>Baseline</b><span>기록관리표 관리항목 점검</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">표</a>
+      <a href="#scorecard">점수</a>
+      <a href="#findings-sec">발견</a>
+      <a href="#plan">항목·고시</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">보고서</a>
+      <a href="#method">규칙</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Records baseline</p>
+      <h1 id="hero-title">빠진 칸과<br>바뀐 칸</h1>
+      <p class="lede">기록관리표는 단위과제마다 여덟 가지를 적습니다 — 업무설명, 보존기간과 그 사유, 비치, 보존장소, 보존방법, 공개여부, 접근권한. 올해 표를 붙여넣으면 빈칸과 어긋난 값을 단위과제별로 짚고, 작년 표를 함께 넣으면 보존기간이 바뀐 과제를 가려 고시 대상 초안을 만듭니다. 표는 어디로도 보내지 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-defect" type="button">바로 점검하기</button>
+        <a class="btn ghost" href="#input">내 표 넣기</a>
+        <a class="btn ghost" href="#method">판정 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>8</b><span>관리항목</span></li>
+        <li><b>100</b><span>점 만점</span></li>
+        <li><b>0</b><span>전송</span></li>
+        <li><b>7</b><span>보존기간</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 기록관리표의 점검 요약">
+      <div class="specimen__head">
+        <b>표본 · 2026년 기록관리표 18건</b>
+        <span>발견 16 · 고시 3</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">F</span>
+          <span class="specimen__num">45.2</span>
+          <span class="specimen__unit">/ 100<br>발견 16곳</span>
+        </div>
+        <ul class="axis-mini" aria-label="여덟 신호">
+          <li data-on="0"><i></i>설명</li>
+          <li data-on="0"><i></i>기간</li>
+          <li data-on="0"><i></i>사유</li>
+          <li data-on="0"><i></i>비치</li>
+          <li data-on="0"><i></i>장소</li>
+          <li data-on="0"><i></i>방법</li>
+          <li data-on="1"><i></i>공개</li>
+          <li data-on="0"><i></i>코드</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>단위과제</th><th>판정</th></tr></thead>
+          <tbody>
+            <tr><td>평가·폐기 심의</td><td>손볼 곳 3</td></tr>
+            <tr><td>계약·입찰 관리</td><td>손볼 곳 2</td></tr>
+            <tr><td>자문회의 운영</td><td>기간 단축</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>채움률 <b>94%</b></span><span>30년 이상 <b>6</b></span><span>삭제 <b>1</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 표</p>
+      <h2 id="input-title">올해 표와 작년 표를 붙여넣으세요</h2>
+      <p class="sec__lede">왼쪽에는 올해 기록관리표, 오른쪽에는 작년 표(코드·이름·보존기간만 있어도 됩니다)를 넣습니다. 작년 표는 고시 대상과 보존기간 단축을 가리는 데만 씁니다. 머리글 이름으로 열을 찾으므로 순서는 달라도 됩니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>두 해의 표</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-current" accept=".txt,.tsv,.csv,text/plain,text/csv"><span>올해 표 열기</span></label>
+        <label class="file"><input type="file" id="file-previous" accept=".txt,.tsv,.csv,text/plain,text/csv"><span>작년 표 열기</span></label>
+        <button class="btn small ghost" id="sample-defect-2" type="button">표본 — 손볼 곳이 많은 표</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 정리된 표</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">점검하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="pair__col">
+          <label class="pair__label" for="current-text">올해 기록관리표 — 단위과제 한 줄씩</label>
+          <textarea id="current-text" cols="60" rows="14" spellcheck="false" aria-describedby="input-hint"></textarea>
+        </div>
+        <div class="pair__col">
+          <label class="pair__label" for="previous-text">작년 표 — 코드 · 이름 · 보존기간 (없으면 비움)</label>
+          <textarea id="previous-text" cols="60" rows="14" spellcheck="false" aria-describedby="input-hint"></textarea>
+        </div>
+      </div>
+      <p class="hint" id="input-hint">올해 표에는 처리과·코드·단위과제명·업무설명·보존기간·책정사유·비치여부·비치사유·비치기간·보존장소·보존방법·공개여부·비공개사유·접근권한을 적습니다. 보존기간은 1·3·5·10·30년·준영구·영구 일곱 가지로 읽습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 점수</p>
+      <h2 id="score-title">어디부터 채울까</h2>
+      <p class="sec__lede">점수는 여덟 신호의 합입니다. 점수와 별도로, 이 도구가 보지 못한 것(보존기간 책정의 적정성, 실제 기록물, 영구기록물관리기관과의 협의 결과)을 항상 함께 적습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>표 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="signals-note">—</span></div>
+        <div class="axes" id="signal-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>관리항목 채움률</h3><span class="panel__note" id="items-note">—</span></div>
+      <div class="table-scroll">
+        <table class="grid" id="items-table">
+          <thead><tr><th>항목</th><th>채운 단위과제</th><th>채움률</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="findings-sec" class="sec" aria-labelledby="findings-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 발견</p>
+      <h2 id="findings-title">어긋난 곳만 모아</h2>
+      <p class="sec__lede">같은 규칙에 걸린 단위과제는 한 건으로 묶고, 걸린 코드를 함께 적습니다. 심각도는 높음·보통·낮음 셋이며, 점수는 걸린 항목마다 깎입니다.</p>
+    </div>
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="plan" class="sec sec--alt" aria-labelledby="plan-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 항목·고시</p>
+      <h2 id="plan-title">항목은 얼마나 찼고, 무엇을 고시하나</h2>
+      <p class="sec__lede">왼쪽은 관리항목별 채움률입니다. 오른쪽은 작년 표와 맞대어 가린 고시 대상 — 전년도에 신설되었거나 보존기간이 바뀐 단위과제입니다. 고시 범위는 단위과제명·업무설명·보존기간입니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>관리항목별 채움률</h3><span class="panel__note" id="chart-note">—</span></div>
+      <div class="vs-chart" id="chart-body" aria-live="polite"></div>
+      <ul class="vs-legend">
+        <li data-k="fill"><i></i>채움</li>
+        <li data-k="gap"><i></i>빈칸·어긋남</li>
+      </ul>
+      <ul class="vc-kpis">
+        <li><b id="k-tasks">0</b><span>단위과제</span></li>
+        <li><b id="k-fill">0</b><span>평균 채움률</span></li>
+        <li><b id="k-gazette">0</b><span>고시 대상</span></li>
+        <li><b id="k-long">0</b><span>30년 이상</span></li>
+      </ul>
+      <p class="note-line" id="plan-note"></p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>고시 대상 초안</h3><span class="panel__note" id="gazette-note">—</span></div>
+      <div class="table-scroll">
+        <table class="grid" id="gazette-table">
+          <thead><tr><th>단위과제코드</th><th>단위과제명</th><th>보존기간</th><th>구분</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" id="gazette-hint"></p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>단위과제 한 줄씩</h3>
+        <div class="segmented" role="group" aria-label="판정 필터">
+          <button class="seg" data-row="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-row="fix" aria-pressed="false" type="button">손볼 곳</button>
+          <button class="seg" data-row="ok" aria-pressed="false" type="button">정상</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="grid" id="tasks-table">
+          <thead><tr><th>코드</th><th>단위과제명</th><th>보존기간</th><th>판정</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 할 일</p>
+      <h2 id="fixes-title">정리기간에 세 가지</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 신호부터 정합니다. 확인이 끝나면 그 자리에 무엇을 적을지 함께 남깁니다.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>남은 확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec sec--alt" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(단위과제 수·관리항목·전년 대비 결과)을 함께 적습니다. 이 보고서는 보존기간의 적정성을 판정하지 않고, 채울 칸과 고시할 대상을 남깁니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">07 — 규칙</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>항목은 표준에서</h3>
+        <p>관리항목은 NAK 4:2025(v2.3) 4.3의 여덟 가지입니다 — 업무설명, 보존기간과 보존기간 책정 사유, 비치기록물 해당 여부(비치여부·비치사유·비치기간), 보존장소, 보존방법, 공개여부, 접근권한. 보존기간은 1·3·5·10·30년·준영구·영구 일곱 가지로만 읽습니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>어긋남은 값으로</h3>
+        <p>보존기간 30년 이상이면 보존장소가 영구기록물관리기관, 30년 미만이면 기록관·특수기록관이어야 합니다(4.3.4). 비치면 사유와 5년 이내 기간이, 비공개·부분공개면 사유가 있어야 합니다(4.3.3·4.3.6). 다만 30년 이상이라도 사료적 가치가 낮다고 지정된 대량 기록물은 협의로 기록관이 보존할 수 있어, 이 판정은 ‘확인’으로 남깁니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>판단은 사람이</h3>
+        <p>책정사유가 충분한지는 글자 수와 상투적 표현으로만 봅니다. 보존기간의 적정성, 영구기록물관리기관과의 협의 결과, 실제 기록물의 내용은 판정하지 않습니다. 표는 브라우저 안에서만 읽고 저장하지 않으며, 표본의 기관·단위과제는 모두 가상입니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d3b34" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>고시는 매년 기록물 정리기간 종료 직후, 전년도에 신설·보존기간 변경된 단위과제를 모두 포함해 관보·공보나 기관 홈페이지에 합니다(5.4). 이 도구는 고시 대상 초안까지만 만들며, 고시 자체와 보존기간 확정(매년 10월 31일까지 협의)은 기관이 합니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Baseline</strong>
+        <p>기록관리표의 관리항목과 전년 대비 변경을 점검해, 채울 칸과 고시 대상 초안을 남기는 정적 페이지입니다. 표를 고치거나 고시하지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/records-baseline">GitHub 저장소</a>
+        <a href="https://github.com/changgi/records-baseline/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/records-baseline/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 규칙</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 표 전송 없음(no server)</span>
+      <span>버전 v1.0.0 · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f8e7dd;color:#6f2f10">이 도구는 브라우저에서 표를 점검합니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>
